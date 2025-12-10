@@ -6,6 +6,10 @@ on:
  pull_request:
    branches: [main]
 
+permissions:
+  id-token: write   # Required for OIDC
+  contents: read  
+
 jobs:
   plan:
     environment: aws-credentials
@@ -18,9 +22,9 @@ jobs:
         uses: hashicorp/setup-terraform@v2
 
       - uses: aws-actions/configure-aws-credentials@v2
+        
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}  
+          role-to-assume: arn:aws:iam::076767436489:role/aws-oidc-role
           aws-region: ap-south-1
       
       - name: Terraform Init
@@ -45,9 +49,9 @@ jobs:
          uses: hashicorp/setup-terraform@v2
 
        - uses: aws-actions/configure-aws-credentials@v2
+         
          with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}  
+          role-to-assume: arn:aws:iam::076767436489:role/aws-oidc-role
           aws-region: ap-south-1
        
        - name: Terraform Init
